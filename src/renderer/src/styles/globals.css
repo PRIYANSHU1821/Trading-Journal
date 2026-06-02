@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 30 40% 98%;
+  --foreground: 200 40% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 200 40% 14%;
+  --primary: 190 92% 32%;
+  --primary-foreground: 0 0% 100%;
+  --muted: 30 26% 92%;
+  --muted-foreground: 200 20% 35%;
+  --border: 24 18% 82%;
+  --input: 24 18% 82%;
+  --ring: 190 92% 32%;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: 202 29% 10%;
+  --foreground: 30 18% 92%;
+  --card: 204 28% 13%;
+  --card-foreground: 30 18% 92%;
+  --primary: 183 88% 42%;
+  --primary-foreground: 0 0% 100%;
+  --muted: 206 18% 20%;
+  --muted-foreground: 30 12% 74%;
+  --border: 206 16% 26%;
+  --input: 206 16% 26%;
+  --ring: 183 88% 42%;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  margin: 0;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  background-image: radial-gradient(circle at 15% 15%, rgba(0, 173, 181, 0.18), transparent 42%),
+    radial-gradient(circle at 85% 0%, rgba(243, 156, 18, 0.14), transparent 38%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 246, 242, 1) 100%);
+  min-height: 100vh;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-page-in {
+  animation: page-in 180ms ease-out;
+}
+
+.animate-toast-in {
+  animation: toast-in 180ms ease-out;
+}
